@@ -87,7 +87,7 @@ def detect_lines_and_intersections(image, monitor_offset):
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     scaled = cv2.resize(gray, None, fx=state["analysis_scale"], fy=state["analysis_scale"], interpolation=cv2.INTER_LINEAR)
     blurred = cv2.GaussianBlur(scaled, (5, 5), 0)
-    edges = cv2.Canny(blurred, 200, 400)
+    edges = cv2.Canny(blurred, 100, 200)
     lines = cv2.HoughLinesP(edges, rho=1, theta=np.pi/180, threshold=state["hough_thresh"], 
                             minLineLength=state["min_line_length"], maxLineGap=state["max_line_gap"])
     if lines is None:
@@ -132,7 +132,7 @@ def on_press(key):
         with state_lock:
             state["running"] = False
         return False
-    elif key == keyboard.Key.space:
+    elif key == keyboard.Key.pause:
         toggle_snap()
 
 
